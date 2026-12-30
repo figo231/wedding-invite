@@ -18,22 +18,23 @@
      بعد ما تخلص: احفظ الملف وافتحه في المتصفح.
      ========================================================================== -->
 <script>
-const CONFIG = {
+var CONFIG = {
 
   /* ---------- ١. أسماء العروسين ---------- */
-  groom: { ar: "اسم العريس",  en: "Groom" },   // اسم العريس بالعربي + بالإنجليزي
+  groom: { ar: "اسم العريس", en: "Groom" },   // اسم العريس بالعربي + بالإنجليزي
   bride: { ar: "اسم العروسة", en: "Bride" },   // اسم العروسة بالعربي + بالإنجليزي
 
   /* ---------- ٢. التاريخ والوقت ---------- */
   // صيغة التاريخ: سنة-شهر-يوم ثم T ثم الساعة:دقيقة:ثانية ثم فرق التوقيت (+02:00 لتوقيت مصر)
-  // غيّر التاريخ هنا بس، واليوم والتاريخ اللي بيظهروا في الصفحة بيتحسبوا لوحدهم.
+  // غيّر التاريخ هنا بس، واليوم والتاريخ الميلادي والهجري بيتحسبوا لوحدهم.
   dateISO: "2027-02-14T19:00:00+02:00",
+  timeZone: "Africa/Cairo",              // توقيت الفرح نفسه (مش توقيت اللي بيفتح الصفحة)
   timeLabel: "",            // سيبها "" = الوقت يظهر تلقائي. أو اكتبها بنفسك: "7:00 مساءً"
 
   /* ---------- ٣. المكان ---------- */
-  venue: "اسم المكان",                                  // اسم القاعة أو الفيلا
-  address: "العنوان بالتفصيل، المدينة",                  // العنوان اللي هيظهر تحت الاسم
-  mapUrl: "https://maps.google.com/?q=Cairo",           // لينك المكان على جوجل مابس
+  venue: "اسم المكان",                    // اسم القاعة أو الفيلا
+  address: "العنوان بالتفصيل، المدينة",                // العنوان اللي هيظهر تحت الاسم
+  mapUrl: "https://maps.google.com/?q=Cairo",                 // لينك المكان على جوجل مابس
 
   /* ---------- ٤. تأكيد الحضور على واتساب ---------- */
   // رقم الواتساب بكود الدولة، من غير + ومن غير مسافات (مصر = 20 ثم الرقم بدون 0)
@@ -43,52 +44,17 @@ const CONFIG = {
 
   /* ---------- ٥. برنامج اليوم ---------- */
   // زوّد أو امسح سطور زي ما تحب. لو القايمة فاضية [] القسم كله بيختفي.
-  program: [
-    { time: "7:00 م",  title: "استقبال الضيوف", note: "قهوة وضيافة على المدخل" },
-    { time: "8:30 م",  title: "الزفة",           note: "دخول العروسين" },
-    { time: "9:30 م",  title: "العشاء",          note: "بوفيه مفتوح" },
-    { time: "11:00 م", title: "التورتة والرقص",  note: "" }
-  ],
+  program: [{"time": "7:00 م", "title": "استقبال الضيوف", "note": "قهوة وضيافة على المدخل"}, {"time": "8:30 م", "title": "الزفة", "note": "دخول العروسين"}, {"time": "9:30 م", "title": "العشاء", "note": "بوفيه مفتوح"}, {"time": "11:00 م", "title": "التورتة والرقص", "note": ""}],
 
   /* ---------- ٦. النصوص ---------- */
-  texts: {
-    eyebrow:       "OUR FOREVER BEGINS HERE",
-    heroHeading:   "وأخيرًا هنبدأ حكايتنا مع بعض",
-    heroParagraph: "بكل الحب والسعادة، نتشرف بدعوتكم لمشاركتنا أجمل أيام حياتنا.",
-    openButton:    "افتح الدعوة",
-
-    verse:       "«وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»",
-    verseSource: "سورة الروم — الآية ٢١",
-
-    countdownTitle: "العد التنازلي لليلة العمر",
-    countdownNote:  "بتوقيت القاهرة — لحد لحظة لقائنا بيكم",
-
-    detailsTitle: "تفاصيل الدعوة",
-    greeting:     "في ليلة تتلألأ فيها الأنوار وتجتمع فيها القلوب المحبة، يسعدنا تشريفكم وحضوركم لنشهد مع بعض بداية فصل جديد من حياتنا.",
-
-    venueTitle:  "مكان الحفل",
-    venueNote:   "يسعدنا استقبالكم من الساعة 7 مساءً.",
-    mapButton:   "افتح الخريطة على جوجل مابس",
-
-    programTitle: "برنامج اليوم",
-
-    rsvpTitle:  "تأكيد الحضور",
-    rsvpText:   "وجودكم هو أحلى هدية، ومن فضلكم أكّدوا حضوركم عشان نحجز مكانكم.",
-    rsvpButton: "أكّد حضورك على واتساب",
-
-    thanksTitle: "شكرًا ليكم",
-    thanksText:  "بكل الحب ننتظركم لتكتمل فرحتنا بوجودكم.",
-    footer:      "بكل حب،"
-  },
+  texts: {"eyebrow": "OUR FOREVER BEGINS HERE", "heroHeading": "وأخيرًا هنبدأ حكايتنا مع بعض", "heroParagraph": "بكل الحب والسعادة، نتشرف بدعوتكم لمشاركتنا أجمل أيام حياتنا.", "openButton": "افتح الدعوة", "verse": "«وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»", "verseSource": "سورة الروم — الآية ٢١", "countdownTitle": "العد التنازلي لليلة العمر", "countdownNote": "بتوقيت القاهرة — لحد لحظة لقائنا بيكم", "detailsTitle": "تفاصيل الدعوة", "greeting": "في ليلة تتلألأ فيها الأنوار وتجتمع فيها القلوب المحبة، يسعدنا تشريفكم وحضوركم لنشهد مع بعض بداية فصل جديد من حياتنا.", "venueTitle": "مكان الحفل", "venueNote": "يسعدنا استقبالكم من الساعة 7 مساءً.", "mapButton": "افتح الخريطة على جوجل مابس", "programTitle": "برنامج اليوم", "rsvpTitle": "تأكيد الحضور", "rsvpText": "وجودكم هو أحلى هدية، ومن فضلكم أكّدوا حضوركم عشان نحجز مكانكم.", "rsvpButton": "أكّد حضورك على واتساب", "thanksTitle": "شكرًا ليكم", "thanksText": "بكل الحب ننتظركم لتكتمل فرحتنا بوجودكم.", "footer": "بكل حب،"},
 
   /* ---------- ٧. الموسيقى (اختياري) ---------- */
-  // حط ملف mp3 جنب index.html واكتب اسمه هنا، مثال: "song.mp3"
-  // سيبها "" لو مش عايز موسيقى — الزرار مش هيظهر خالص.
+  // ملف الصوت مدفون جوه الصفحة نفسها، فمفيش ملفات خارجية.
   music: { url: "", label: "موسيقى الدعوة" },
 
   /* ---------- ٨. صورة الخلفية (اختياري) ---------- */
-  // حط صورة جنب index.html واكتب اسمها هنا، مثال: "photo.jpg"
-  // سيبها "" وهيظهر تدرّج دافئ أنيق بدالها.
+  // الصورة مدفونة جوه الصفحة نفسها (base64).
   heroImage: ""
 };
 </script>
@@ -248,7 +214,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .hero.has-photo{
   background-image:
-    linear-gradient(180deg, rgba(24,19,15,.72) 0%, rgba(24,19,15,.55) 45%, rgba(24,19,15,.80) 100%),
+    linear-gradient(180deg, rgba(24,19,15,.62) 0%, rgba(24,19,15,.44) 45%, rgba(24,19,15,.76) 100%),
     var(--hero-photo);
   background-size:cover, cover;
   background-position:center, center;
@@ -268,7 +234,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(15,12,9,.55) 100%);
   pointer-events:none;
 }
-.hero.has-photo::before{background-image:radial-gradient(70% 45% at 50% 28%, rgba(231,211,174,.10), transparent 70%)}
+.hero.has-photo::before{background-image:radial-gradient(78% 54% at 50% 50%, rgba(18,14,10,.58), rgba(18,14,10,0) 74%), radial-gradient(70% 45% at 50% 28%, rgba(231,211,174,.10), transparent 70%)}
 
 /* الإطار والزخارف في الأركان */
 .frame{
@@ -309,14 +275,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .names-en{
   font-family:var(--f-en);
   font-weight:300;
-  font-size:clamp(30px,9vw,58px);
+  font-size:clamp(27px,8.4vw,56px);
   line-height:1.08;
   letter-spacing:.01em;
   color:#FFFDF9;
   margin:14px 0 0;
   text-wrap:balance;
 }
-.names-en .amp{color:var(--gold-light);font-style:italic;padding:0 .1em;font-weight:400}
+.names-en .amp{color:var(--gold-light);font-style:italic;padding:0 .04em;font-weight:400}
+.names-en .nm{white-space:nowrap}
 .names-ar .amp-ar{color:var(--gold-light);font-size:.78em;padding:0 .16em;display:inline-block;transform:translateY(-.04em)}
 .names-ar{
   font-family:var(--f-ar-display);
@@ -340,6 +307,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   color:#E7DAC6;
 }
 .meta .dot{color:var(--gold);opacity:.75;font-size:.9em}
+
+.meta-venue{
+  font-family:var(--f-ar-body);
+  font-size:clamp(11.5px,3.2vw,13.5px);
+  font-weight:500;
+  letter-spacing:.04em;
+  color:#E7DAC6;
+  margin:7px 0 0;
+  text-align:center;
+}
+.meta-venue:empty{display:none}
+.meta-hijri{
+  font-family:var(--f-ar-body);
+  font-size:clamp(10.5px,2.9vw,12px);
+  letter-spacing:.02em;
+  color:rgba(231,211,174,.72);
+  margin:8px 0 0;
+  text-align:center;
+}
+.meta-hijri:empty{display:none}
 
 .hero-heading{
   font-family:var(--f-ar-display);
@@ -720,7 +707,7 @@ section{padding:clamp(54px,13vw,96px) clamp(18px,6vw,32px);position:relative}
     </svg>
 
     <h1 class="names-en">
-      <span data-name="groom.en"></span><span class="amp">&amp;</span><span data-name="bride.en"></span>
+      <span class="nm" data-name="groom.en"></span> <span class="amp">&amp;</span> <span class="nm" data-name="bride.en"></span>
     </h1>
     <p class="names-ar">
       <span data-name="groom.ar"></span><span class="amp-ar">و</span><span data-name="bride.ar"></span>
@@ -731,9 +718,9 @@ section{padding:clamp(54px,13vw,96px) clamp(18px,6vw,32px);position:relative}
       <span data-meta="date"></span>
       <span class="dot">·</span>
       <span data-meta="time"></span>
-      <span class="dot">·</span>
-      <span data-meta="venue"></span>
     </div>
+    <p class="meta-venue" data-meta="venue"></p>
+    <p class="meta-hijri" data-meta="hijri"></p>
 
     <h2 class="hero-heading" data-t="heroHeading"></h2>
     <p class="hero-para" data-t="heroParagraph"></p>
@@ -801,7 +788,7 @@ section{padding:clamp(54px,13vw,96px) clamp(18px,6vw,32px);position:relative}
 
       <div class="facts">
         <div class="fact"><p class="k">اليوم</p><p class="v" data-meta="weekday"></p></div>
-        <div class="fact"><p class="k">التاريخ</p><p class="v" data-meta="date"></p></div>
+        <div class="fact"><p class="k">التاريخ</p><p class="v"><span data-meta="date"></span><small data-meta="hijri"></small></p></div>
         <div class="fact"><p class="k">الساعة</p><p class="v" data-meta="time"></p></div>
         <div class="fact"><p class="k">المكان</p><p class="v" data-meta="venue"></p></div>
       </div>
@@ -887,137 +874,201 @@ section{padding:clamp(54px,13vw,96px) clamp(18px,6vw,32px);position:relative}
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- النصوص ---------- */
-  $$("[data-t]").forEach(function (el) {
-    var v = CONFIG.texts[el.getAttribute("data-t")];
-    if (v !== undefined && v !== null) el.textContent = v;
-  });
+  var audio = $("#musicAudio");
+  var musicBtn = $("#musicBtn");
+  var timer = null;
+  var opened = false;
+  var lastMusic = null;
 
-  /* ---------- الأسماء ---------- */
-  $$("[data-name]").forEach(function (el) {
-    var p = el.getAttribute("data-name").split(".");
-    var v = CONFIG[p[0]] ? CONFIG[p[0]][p[1]] : "";
-    el.textContent = v || "";
-  });
-  if (!CONFIG.groom.en || !CONFIG.bride.en) {
-    var a = $(".names-en .amp"); if (a) a.style.display = "none";
-  }
-  if (!CONFIG.groom.ar || !CONFIG.bride.ar) {
-    var b = $(".names-ar .amp-ar"); if (b) b.style.display = "none";
-  }
+  function esc(s) { return s == null ? "" : String(s); }
 
-  /* ---------- حقول مباشرة ---------- */
-  $$("[data-c]").forEach(function (el) {
-    var v = CONFIG[el.getAttribute("data-c")];
-    if (v !== undefined && v !== null) el.textContent = v;
-  });
-
-  /* ---------- التاريخ والوقت ---------- */
-  var eventDate = new Date(CONFIG.dateISO);
-  var validDate = !isNaN(eventDate.getTime());
-
-  function fmt(opts, loc) {
-    try { return new Intl.DateTimeFormat(loc || "ar-EG-u-nu-latn", opts).format(eventDate); }
-    catch (e) { return ""; }
-  }
-  var dayText  = validDate ? fmt({ weekday: "long" }, "ar-EG") : "";
-  var dateText = validDate ? fmt({ day: "numeric", month: "long", year: "numeric" }) : "";
-  var timeText = CONFIG.timeLabel || (validDate ? fmt({ hour: "numeric", minute: "2-digit" }) : "");
-
-  var meta = { weekday: dayText, date: dateText, time: timeText, venue: CONFIG.venue || "" };
-  $$("[data-meta]").forEach(function (el) {
-    el.textContent = meta[el.getAttribute("data-meta")] || "";
-  });
-
-  /* ---------- عنوان الصفحة ---------- */
-  var coupleAr = [CONFIG.groom.ar, CONFIG.bride.ar].filter(Boolean).join(" و ");
-  document.title = coupleAr ? coupleAr + " | دعوة فرح" : "دعوة فرح";
-
-  /* ---------- برنامج اليوم ---------- */
-  var list = $("#programList");
-  if (Array.isArray(CONFIG.program) && CONFIG.program.length) {
-    CONFIG.program.forEach(function (item) {
-      var li = document.createElement("li");
-      var t = document.createElement("p"); t.className = "t"; t.textContent = item.time || "";
-      var h = document.createElement("p"); h.className = "h"; h.textContent = item.title || "";
-      li.appendChild(t); li.appendChild(h);
-      if (item.note) {
-        var n = document.createElement("p"); n.className = "n"; n.textContent = item.note;
-        li.appendChild(n);
-      }
-      list.appendChild(li);
-    });
-  } else {
-    var sec = $("#program"); if (sec) sec.remove();
-  }
-
-  /* ---------- الخريطة وواتساب ---------- */
-  var mapBtn = $("#mapBtn");
-  if (mapBtn) mapBtn.href = CONFIG.mapUrl || "#";
-
-  var rsvpBtn = $("#rsvpBtn");
-  if (rsvpBtn) {
-    var phone = String(CONFIG.whatsapp || "").replace(/\D/g, "");
-    var msg = String(CONFIG.rsvpMessage || "").replace(/\{\{couple\}\}/g, coupleAr);
-    rsvpBtn.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
-  }
-  var deadline = $("#rsvpDeadline");
-  if (deadline) deadline.textContent = CONFIG.rsvpDeadline || "";
-
-  var footerDate = $("#footerDate");
-  if (footerDate) footerDate.textContent = [dayText, dateText].filter(Boolean).join(" · ");
-
-  /* ---------- العد التنازلي ---------- */
-  var cd = {
-    d: $("#cd-days"), h: $("#cd-hours"), m: $("#cd-mins"), s: $("#cd-secs")
-  };
-  function pad(n) { return n < 10 ? "0" + n : String(n); }
-
-  function tick() {
-    if (!validDate || !cd.d) return;
-    var diff = eventDate.getTime() - Date.now();
-    if (diff <= 0) {
-      cd.d.textContent = "00"; cd.h.textContent = "00";
-      cd.m.textContent = "00"; cd.s.textContent = "00";
-      var note = $(".count-note");
-      if (note) note.textContent = "ألف مبروك ❤️";
-      clearInterval(timer);
-      return;
+  function fitEnglishNames() {
+    var el = $(".names-en");
+    if (!el) return;
+    el.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(el).fontSize);
+    var guard = 0;
+    while (guard++ < 60) {
+      var lh = parseFloat(getComputedStyle(el).lineHeight) || size * 1.1;
+      if (el.getBoundingClientRect().height <= lh * 2.1 + 2 || size <= 16) break;
+      size -= 1;
+      el.style.fontSize = size + "px";
     }
-    var total = Math.floor(diff / 1000);
-    cd.d.textContent = String(Math.floor(total / 86400));
-    cd.h.textContent = pad(Math.floor(total % 86400 / 3600));
-    cd.m.textContent = pad(Math.floor(total % 3600 / 60));
-    cd.s.textContent = pad(total % 60);
-  }
-  var timer = setInterval(tick, 1000);
-  tick();
-
-  /* ---------- صورة الخلفية ---------- */
-  if (CONFIG.heroImage) {
-    var hero = $("#hero");
-    hero.classList.add("has-photo");
-    hero.style.setProperty("--hero-photo", 'url("' + CONFIG.heroImage + '")');
   }
 
-  /* ---------- الموسيقى ---------- */
-  var audio = $("#musicAudio"), musicBtn = $("#musicBtn");
-  if (CONFIG.music && CONFIG.music.url) {
-    audio.src = CONFIG.music.url;
-    musicBtn.hidden = false;
-    musicBtn.setAttribute("aria-label", CONFIG.music.label || "الموسيقى");
-    musicBtn.addEventListener("click", function () {
-      if (audio.paused) {
-        audio.play().catch(function () {});
-      } else {
-        audio.pause();
-      }
+  function renderAll() {
+    var C = CONFIG;
+
+    /* ---------- النصوص ---------- */
+    $$("[data-t]").forEach(function (el) {
+      var v = C.texts ? C.texts[el.getAttribute("data-t")] : "";
+      if (v !== undefined && v !== null) el.textContent = v;
     });
-    audio.addEventListener("play", function () { musicBtn.classList.add("playing"); });
-    audio.addEventListener("pause", function () { musicBtn.classList.remove("playing"); });
+
+    /* ---------- الأسماء ---------- */
+    $$("[data-name]").forEach(function (el) {
+      var p = el.getAttribute("data-name").split(".");
+      var v = C[p[0]] ? C[p[0]][p[1]] : "";
+      el.textContent = v || "";
+    });
+    var ampEn = $(".names-en .amp");
+    if (ampEn) ampEn.style.display = (C.groom && C.groom.en && C.bride && C.bride.en) ? "" : "none";
+    var ampAr = $(".names-ar .amp-ar");
+    if (ampAr) ampAr.style.display = (C.groom && C.groom.ar && C.bride && C.bride.ar) ? "" : "none";
+
+    /* ---------- حقول مباشرة ---------- */
+    $$("[data-c]").forEach(function (el) {
+      var v = C[el.getAttribute("data-c")];
+      if (v !== undefined && v !== null) el.textContent = v;
+    });
+
+    /* ---------- التاريخ ---------- */
+    var eventDate = new Date(C.dateISO);
+    var validDate = !isNaN(eventDate.getTime());
+    var tz = C.timeZone || "Africa/Cairo";
+
+    function fmt(opts, loc) {
+      var o = Object.assign({ timeZone: tz }, opts);
+      try { return new Intl.DateTimeFormat(loc || "ar-EG-u-nu-latn", o).format(eventDate); }
+      catch (e) {
+        try { return new Intl.DateTimeFormat(loc || "ar-EG-u-nu-latn", opts).format(eventDate); }
+        catch (e2) { return ""; }
+      }
+    }
+
+    var dayText = validDate ? fmt({ weekday: "long" }, "ar-EG") : "";
+    var dateText = validDate ? fmt({ day: "numeric", month: "long", year: "numeric" }) : "";
+    var timeText = C.timeLabel || (validDate ? fmt({ hour: "numeric", minute: "2-digit" }) : "");
+    var hijriText = "";
+    if (validDate) {
+      try {
+        hijriText = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",
+          { day: "numeric", month: "long", year: "numeric", timeZone: tz }).format(eventDate);
+      } catch (e) { hijriText = ""; }
+    }
+
+    var meta = { weekday: dayText, date: dateText, time: timeText, venue: C.venue || "", hijri: hijriText };
+    $$("[data-meta]").forEach(function (el) {
+      el.textContent = meta[el.getAttribute("data-meta")] || "";
+    });
+
+    var coupleAr = [C.groom && C.groom.ar, C.bride && C.bride.ar].filter(Boolean).join(" و ");
+    document.title = coupleAr ? coupleAr + " | دعوة فرح" : "دعوة فرح";
+
+    /* ---------- برنامج اليوم ---------- */
+    var list = $("#programList");
+    if (list) {
+      list.innerHTML = "";
+      if (Array.isArray(C.program) && C.program.length) {
+        C.program.forEach(function (item) {
+          var li = document.createElement("li");
+          var t = document.createElement("p"); t.className = "t"; t.textContent = item.time || "";
+          var h = document.createElement("p"); h.className = "h"; h.textContent = item.title || "";
+          li.appendChild(t); li.appendChild(h);
+          if (item.note) {
+            var n = document.createElement("p"); n.className = "n"; n.textContent = item.note;
+            li.appendChild(n);
+          }
+          list.appendChild(li);
+        });
+        var sec = $("#program");
+        if (sec) sec.style.display = "";
+      } else {
+        var sec2 = $("#program");
+        if (sec2) sec2.style.display = "none";
+      }
+    }
+
+    /* ---------- الخريطة وواتساب ---------- */
+    var mapBtn = $("#mapBtn");
+    if (mapBtn) mapBtn.href = C.mapUrl || "#";
+
+    var rsvpBtn = $("#rsvpBtn");
+    if (rsvpBtn) {
+      var phone = String(C.whatsapp || "").replace(/\D/g, "");
+      var msg = String(C.rsvpMessage || "").replace(/\{\{couple\}\}/g, coupleAr);
+      rsvpBtn.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+    }
+    var deadline = $("#rsvpDeadline");
+    if (deadline) deadline.textContent = C.rsvpDeadline || "";
+
+    var footerDate = $("#footerDate");
+    if (footerDate) footerDate.textContent = [dayText, dateText].filter(Boolean).join(" · ");
+
+    /* ---------- العد التنازلي ---------- */
+    var cd = { d: $("#cd-days"), h: $("#cd-hours"), m: $("#cd-mins"), s: $("#cd-secs") };
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    if (timer) { clearInterval(timer); timer = null; }
+    if (cd.d) {
+      var tick = function () {
+        if (!validDate) return;
+        var diff = eventDate.getTime() - Date.now();
+        if (diff <= 0) {
+          cd.d.textContent = "00"; cd.h.textContent = "00";
+          cd.m.textContent = "00"; cd.s.textContent = "00";
+          var note = $(".count-note");
+          if (note) note.textContent = "ألف مبروك ❤️";
+          clearInterval(timer);
+          return;
+        }
+        var total = Math.floor(diff / 1000);
+        cd.d.textContent = String(Math.floor(total / 86400));
+        cd.h.textContent = pad(Math.floor(total % 86400 / 3600));
+        cd.m.textContent = pad(Math.floor(total % 3600 / 60));
+        cd.s.textContent = pad(total % 60);
+      };
+      timer = setInterval(tick, 1000);
+      tick();
+    }
+
+    /* ---------- صورة الخلفية ---------- */
+    var hero = $("#hero");
+    if (hero) {
+      if (C.heroImage) {
+        hero.classList.add("has-photo");
+        hero.style.setProperty("--hero-photo", 'url("' + C.heroImage + '")');
+      } else {
+        hero.classList.remove("has-photo");
+        hero.style.removeProperty("--hero-photo");
+      }
+    }
+
+    /* ---------- الموسيقى ---------- */
+    if (audio && musicBtn) {
+      var murl = (C.music && C.music.url) || "";
+      if (murl) {
+        if (murl !== lastMusic) {
+          audio.src = murl;
+          lastMusic = murl;
+        }
+        musicBtn.hidden = false;
+        musicBtn.setAttribute("aria-label", "تشغيل الموسيقى");
+      } else {
+        musicBtn.hidden = true;
+        if (!audio.paused) audio.pause();
+        if (lastMusic !== null) { audio.removeAttribute("src"); audio.load(); lastMusic = null; }
+      }
+    }
+
+    fitEnglishNames();
   }
 
-  /* ---------- فتح الدعوة ---------- */
+  /* ---------- أحداث تُربط مرة واحدة ---------- */
+  if (audio && musicBtn) {
+    musicBtn.addEventListener("click", function () {
+      if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+      else { audio.pause(); }
+    });
+    audio.addEventListener("play", function () {
+      musicBtn.classList.add("playing");
+      musicBtn.setAttribute("aria-label", "كتم الموسيقى");
+    });
+    audio.addEventListener("pause", function () {
+      musicBtn.classList.remove("playing");
+      musicBtn.setAttribute("aria-label", "تشغيل الموسيقى");
+    });
+  }
+
   var observer = null;
   if ("IntersectionObserver" in window) {
     observer = new IntersectionObserver(function (entries) {
@@ -1036,19 +1087,46 @@ section{padding:clamp(54px,13vw,96px) clamp(18px,6vw,32px);position:relative}
     });
   }
 
-  $("#openBtn").addEventListener("click", function () {
-    var firstOpen = !document.body.classList.contains("opened");
-    document.body.classList.add("opened");
-    revealSections();
-    if (firstOpen) {
-      setTimeout(function () {
-        var target = $("#countdown");
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 120);
-    } else {
-      var t2 = $("#countdown");
-      if (t2) t2.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  var openBtn = $("#openBtn");
+  if (openBtn) {
+    openBtn.addEventListener("click", function () {
+      var firstOpen = !document.body.classList.contains("opened");
+      document.body.classList.add("opened");
+      opened = true;
+      if (CONFIG.music && CONFIG.music.url && audio && audio.paused) {
+        var pr = audio.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      }
+      revealSections();
+      var target = $("#countdown");
+      if (target) {
+        if (firstOpen) setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+        else target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  /* ---------- تحديث المعاينة من الداشبورد ---------- */
+  window.addEventListener("message", function (ev) {
+    var d = ev.data;
+    if (!d || d.__invite !== 1 || !d.config) return;
+    CONFIG = d.config;
+    renderAll();
+    if (opened) revealSections();
+  });
+
+  /* ---------- أول رسم ---------- */
+  renderAll();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { setTimeout(fitEnglishNames, 30); });
+  }
+  window.addEventListener("load", fitEnglishNames);
+  setTimeout(fitEnglishNames, 300);
+  setTimeout(fitEnglishNames, 900);
+  var fitTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitEnglishNames, 150);
   });
 })();
 </script>
